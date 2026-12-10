@@ -30,6 +30,7 @@ All live in `robert/`. Secrets (API keys, tokens, passwords) are always blank: f
 | `hisense-ac.xml` | hisense-ac | hisense-ac-bridge patched for hismart-us Fahrenheit units. |
 | `influxdb.xml` | influxdb | InfluxDB is an open source time series database with no external dependencies. |
 | `kopia-sync-status.xml` | kopia-sync-status | Tiny static-file server exposing the Kopia-to-Backblaze-B2 sync status. |
+| `localrock-web.xml` | LocalRock-Web | Web page for controlling Roborock vacuums through local_roborock_server ([upstream](https://github.com/DonSidro/LocalRock-Web)). |
 | `mcp-ssh-unraid.xml` | mcp-ssh-unraid | Exposes an MCP stdio server (@aiondadotcom/mcp-ssh) over HTTP/SSE via supergateway, so this Unraid box can be driven over SSH by an MCP clie |
 | `recipe-planner.xml` | recipe-planner | Self-hosted, pantry-first weekly dinner planner for a household. |
 | `roborock-local-server.xml` | roborock-local-server | Local Roborock cloud emulator (HTTPS + MQTT) for the Qrevo Curv 2 Flow. |

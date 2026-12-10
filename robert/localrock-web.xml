@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>LocalRock-Web</Name>
+  <Repository>ghcr.io/donsidro/localrock-web:latest</Repository>
+  <Registry>https://github.com/DonSidro/LocalRock-Web/pkgs/container/localrock-web</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/DonSidro/LocalRock-Web/issues</Support>
+  <Project>https://github.com/DonSidro/LocalRock-Web</Project>
+  <Overview>Web app for controlling Roborock vacuums through local_roborock_server (LocalRock). Server address: https://api-rr.gabfam.com (valid Let's Encrypt/ZeroSSL cert, so no CA file or self-signed toggle needed). Sign in with the server's protocol login email and PIN. Session is saved in /app/data.</Overview>
+  <Category>HomeAutomation:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL/>
+  <Icon>https://raw.githubusercontent.com/home-assistant/brands/master/core_integrations/roborock/icon.png</Icon>
+  <ExtraParams>--restart unless-stopped</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled>1796862991</DateInstalled>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>A running local_roborock_server (roborock-local-server container).</Requires>
+  <Config Name="WebUI Port" Target="8080" Default="8095" Mode="tcp" Description="Web page port (host 8080 is used by Dozzle)" Type="Port" Display="always" Required="true" Mask="false">8095</Config>
+  <Config Name="Data" Target="/app/data" Default="/mnt/user/appdata/localrock-web" Mode="rw" Description="Settings and server session (stores login code in plain text)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/localrock-web</Config>
+  <Config Name="Page Password" Target="LOCALROCK_PASSWORD" Default="" Mode="" Description="Password for the web page" Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="Owner of the data folder" Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group of the data folder" Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="Allowed Hosts" Target="LOCALROCK_ALLOWED_HOSTS" Default="" Mode="" Description="Extra host names if put behind a reverse proxy" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Debug" Target="LOCALROCK_DEBUG" Default="" Mode="" Description="1 logs every robot command" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="TZ" Target="TZ" Default="America/Los_Angeles" Mode="" Description="Time zone" Type="Variable" Display="advanced" Required="false" Mask="false">America/Los_Angeles</Config>
+</Container>
