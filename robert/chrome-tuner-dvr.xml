@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>ChromeTuner-DVR</Name>
+  <Repository>ghcr.io/rgabrielson11/chrome-tuner:latest</Repository>
+  <Registry>https://github.com/rgabrielson11/chrome-tuner/pkgs/container/chrome-tuner</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/rgabrielson11/chrome-tuner/issues</Support>
+  <Project>https://github.com/rgabrielson11/chrome-tuner</Project>
+  <Overview>Second chrome-tuner instance running the gap-filler recorder (RECORDER=1). It finds episodes Sonarr is missing on YouTube TV (on-demand first, DVR otherwise), captures them in real time and imports them into Sonarr. Not added to Emby, so it never competes with the Live TV tuner.&#13;
+Status: WebUI page (Gap filler section) or /api/recorder. Sign in to YouTube TV with noVNC on port 6081 if the login expires.</Overview>
+  <Category>MediaServer:Video</Category>
+  <WebUI>http://[IP]:[PORT:5004]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/rgabrielson11/unraid-docker-templates/master/robert/chrome-tuner-dvr.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/google-chrome.png</Icon>
+  <ExtraParams>--runtime=nvidia --shm-size=2g --stop-timeout 20</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>Nvidia Driver plugin (for NVENC). Falls back to CPU x264 without it.</Requires>
+  <Config Name="Tuner HTTP" Target="5004" Default="5005" Mode="tcp" Description="Status page and API." Type="Port" Display="always" Required="true" Mask="false">5005</Config>
+  <Config Name="noVNC" Target="6080" Default="6081" Mode="tcp" Description="Remote view of the tuner's Chrome, for signing in to YouTube TV." Type="Port" Display="always" Required="true" Mask="false">6081</Config>
+  <Config Name="Appdata" Target="/config" Default="/mnt/ssdpool/appdata/chrome-tuner-dvr/config" Mode="rw" Description="Chrome profile (YouTube TV login) and recorder state." Type="Path" Display="always" Required="true" Mask="false">/mnt/ssdpool/appdata/chrome-tuner-dvr/config</Config>
+  <Config Name="Recordings" Target="/recordings" Default="/mnt/user/recordings" Mode="rw" Description="Same host folder Sonarr has at /recordings, so Sonarr can import from it." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/recordings</Config>
+  <Config Name="Recorder" Target="RECORDER" Default="1" Mode="{3}" Description="1 = run the gap-filler recorder." Type="Variable" Display="always" Required="true" Mask="false">1</Config>
+  <Config Name="Sonarr URL" Target="SONARR_URL" Default="http://192.168.111.189:8989" Mode="{3}" Description="Sonarr base URL." Type="Variable" Display="always" Required="true" Mask="false">http://192.168.111.189:8989</Config>
+  <Config Name="Sonarr API key" Target="SONARR_API_KEY" Default="" Mode="{3}" Description="Sonarr API key (Settings &gt; General)." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Output folder" Target="RECORDER_DIR" Default="/recordings/yttv" Mode="{3}" Description="Where captures are written (inside this container). Sonarr must see the same path." Type="Variable" Display="always" Required="true" Mask="false">/recordings/yttv</Config>
+  <Config Name="Grace period (hours)" Target="RECORDER_GRACE_HOURS" Default="24" Mode="{3}" Description="Wait this long after an episode airs for a normal download before capturing it." Type="Variable" Display="always" Required="false" Mask="false">24</Config>
+  <Config Name="Scan interval (s)" Target="RECORDER_INTERVAL" Default="1800" Mode="{3}" Description="How often to check Sonarr for missing episodes." Type="Variable" Display="advanced" Required="false" Mask="false">1800</Config>
+  <Config Name="Auto-add shows" Target="RECORDER_AUTO_ADD" Default="1" Mode="{3}" Description="1 = add continuing shows with gaps to the YouTube TV library so new airings get recorded." Type="Variable" Display="always" Required="false" Mask="false">1</Config>
+  <Config Name="Prefer" Target="RECORDER_PREFER" Default="vod" Mode="{3}" Description="vod (on-demand, ads cut) or dvr (recording, broadcast ads kept) when both exist." Type="Variable" Display="advanced" Required="false" Mask="false">vod</Config>
+  <Config Name="Sonarr quality" Target="RECORDER_QUALITY" Default="WEBRip-720p" Mode="{3}" Description="Quality Sonarr records the import as (lets a real release upgrade it)." Type="Variable" Display="advanced" Required="false" Mask="false">WEBRip-720p</Config>
+  <Config Name="NVIDIA_VISIBLE_DEVICES" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="{3}" Description="GPU UUID for NVENC." Type="Variable" Display="always" Required="true" Mask="false">all</Config>
+  <Config Name="NVIDIA_DRIVER_CAPABILITIES" Target="NVIDIA_DRIVER_CAPABILITIES" Default="compute,video,utility" Mode="{3}" Description="Must include video for NVENC." Type="Variable" Display="advanced" Required="true" Mask="false">compute,video,utility</Config>
+  <Config Name="Tuner name" Target="TUNER_NAME" Default="Chrome Tuner DVR" Mode="{3}" Description="Name on the status page and in Pushover alerts." Type="Variable" Display="always" Required="false" Mask="false">Chrome Tuner DVR</Config>
+  <Config Name="Video bitrate" Target="VIDEO_BITRATE" Default="6M" Mode="{3}" Description="H.264 bitrate of captures." Type="Variable" Display="advanced" Required="false" Mask="false">6M</Config>
+  <Config Name="Resolution" Target="RESOLUTION" Default="1920x1080" Mode="{3}" Description="Virtual display and output size." Type="Variable" Display="advanced" Required="false" Mask="false">1920x1080</Config>
+  <Config Name="Framerate" Target="FRAMERATE" Default="30" Mode="{3}" Description="Capture framerate (30 or 60)." Type="Variable" Display="advanced" Required="false" Mask="false">30</Config>
+  <Config Name="Encoder" Target="ENCODER" Default="auto" Mode="{3}" Description="auto, nvenc or x264." Type="Variable" Display="advanced" Required="false" Mask="false">auto</Config>
+  <Config Name="TZ" Target="TZ" Default="America/Los_Angeles" Mode="{3}" Description="Timezone (daily shows are matched by local air date)." Type="Variable" Display="advanced" Required="false" Mask="false">America/Los_Angeles</Config>
+  <Config Name="Start page" Target="START_URL" Default="about:blank" Mode="{3}" Description="Page the tuner browser opens on start." Type="Variable" Display="advanced" Required="false" Mask="false">about:blank</Config>
+  <Config Name="Pushover app token" Target="PUSHOVER_TOKEN" Default="" Mode="{3}" Description="Pushover application token (recorder failures)." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Pushover user key" Target="PUSHOVER_USER" Default="" Mode="{3}" Description="Pushover user key." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="VNC password" Target="VNC_PASSWORD" Default="" Mode="{3}" Description="Optional password for noVNC. Blank = no password (LAN only)." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Debug" Target="DEBUG" Default="" Mode="{3}" Description="Set to 1 for verbose logs." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>
