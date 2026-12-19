@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>bgutil-pot-provider</Name>
+  <Repository>brainicism/bgutil-ytdlp-pot-provider:latest</Repository>
+  <Registry>https://hub.docker.com/r/brainicism/bgutil-ytdlp-pot-provider</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Brainicism/bgutil-ytdlp-pot-provider/issues</Support>
+  <Project>https://github.com/Brainicism/bgutil-ytdlp-pot-provider</Project>
+  <Overview>BgUtils PO token provider for Music Assistant's YouTube Music provider (replaces the HA "YT Music PO Token Generator" app). MA reaches it at http://127.0.0.1:4416.</Overview>
+  <Category>MediaServer:Music Tools:</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/rgabrielson11/unraid-docker-templates/master/robert/bgutil-pot-provider.xml</TemplateURL>
+  <Icon>https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/youtube-music.png</Icon>
+  <ExtraParams>--init</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Config Name="PO Token Port" Target="4416" Default="4416" Mode="tcp" Description="HTTP API used by Music Assistant" Type="Port" Display="always" Required="true" Mask="false">4416</Config>
+</Container>

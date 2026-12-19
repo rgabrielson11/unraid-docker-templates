@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>MusicAssistant</Name>
+  <Repository>ghcr.io/music-assistant/server:latest</Repository>
+  <Registry>https://github.com/music-assistant/server/pkgs/container/server</Registry>
+  <Network>host</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/music-assistant/support</Support>
+  <Project>https://music-assistant.io</Project>
+  <Overview>Music Assistant server: music library manager and multi-room player hub (Spotify, YouTube Music, Pocket Casts, local files; Sendspin, AirPlay, Chromecast, DLNA, Squeezelite players). Host networking is required for player discovery (mDNS) and streaming. Migrated from the Home Assistant app on 2026-12-19. Ports: 8095 web/API, 8097 streams, 8927 Sendspin, 3483 Squeezelite, LMS CLI 9010/9091.</Overview>
+  <Category>MediaServer:Music HomeAutomation:</Category>
+  <WebUI>http://[IP]:8095/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/rgabrielson11/unraid-docker-templates/master/robert/music-assistant.xml</TemplateURL>
+  <Icon>https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/music-assistant.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>bgutil-pot-provider container on port 4416 (YouTube Music PO tokens).</Requires>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/music-assistant" Mode="rw" Description="Settings, library database, auth, Spotify/Sendspin state" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/music-assistant</Config>
+  <Config Name="Music library" Target="/media/music" Default="/mnt/user/music" Mode="rw" Description="Local music share (same path the HA app used, so the library is not rescanned as new)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/music</Config>
+  <Config Name="TZ" Target="TZ" Default="America/Los_Angeles" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">America/Los_Angeles</Config>
+</Container>

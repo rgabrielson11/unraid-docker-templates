@@ -21,7 +21,7 @@
   <DonateText/>
   <DonateLink/>
   <Requires>A running local_roborock_server (roborock-local-server container).</Requires>
-  <Config Name="WebUI Port" Target="8080" Default="8095" Mode="tcp" Description="Web page port (host 8080 is used by Dozzle)" Type="Port" Display="always" Required="true" Mask="false">8095</Config>
+  <Config Name="WebUI Port" Target="8080" Default="8099" Mode="tcp" Description="Web page port (8080 is Dozzle, 8095 is Music Assistant)" Type="Port" Display="always" Required="true" Mask="false">8099</Config>
   <Config Name="Data" Target="/app/data" Default="/mnt/user/appdata/localrock-web" Mode="rw" Description="Settings and server session (stores login code in plain text)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/localrock-web</Config>
   <Config Name="Page Password" Target="LOCALROCK_PASSWORD" Default="" Mode="" Description="Password for the web page" Type="Variable" Display="always" Required="true" Mask="true"></Config>
   <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="Owner of the data folder" Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
